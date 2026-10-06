@@ -10,21 +10,21 @@ const Project = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray(".project-card");
-      
+
       cards.forEach((card) => {
-        gsap.fromTo(card, 
-          { y: 100, opacity: 0, rotateX: -10 }, 
-          { 
-            y: 0, 
-            opacity: 1, 
+        gsap.fromTo(card,
+          { y: 100, opacity: 0, rotateX: -10 },
+          {
+            y: 0,
+            opacity: 1,
             rotateX: 0,
-            duration: 1.5, 
+            duration: 1.5,
             ease: "power4.out",
             scrollTrigger: {
               trigger: card,
               start: "top 85%",
               end: "top 50%",
-              scrub: 1, 
+              scrub: 1,
             }
           }
         );
@@ -36,39 +36,39 @@ const Project = () => {
 
   const projects = [
     {
-      title: "SIH DBT & AADHAAR",
-      category: "Govt. Tech / Security",
-      desc: "Smart India Hackathon project focusing on the technical discrepancy analysis between DBT and Aadhaar data structures.",
-      color: "from-orange-500/20",
-      live: "https://adharcard-vs-dbt.netlify.app/",
-      github: "https://github.com/code-prafull/DBT-vs-ADHAR"
-    },
-    {
-      title: "SHOW-DEKHO",
-      category: "Video Engineering / React",
-      desc: "A high-performance custom Video Player built for immersive viewing experiences with seamless UI controls.",
-      color: "from-blue-500/20",
-      live: "",
-      github: "https://github.com/code-prafull?tab=repositories"
-    },
-    {
-      title: "TWITTER CLONE",
-      category: "Full-Stack / Real-time",
-      desc: "A scalable social media architecture featuring real-time tweets, user authentication, and interactive feeds.",
-      color: "from-sky-500/20",
-      live: "https://x-twiteclone.netlify.app/",
-      github: "https://github.com/code-prafull/Twitter-Clone?tab=readme-ov-file"
-    }
+  title: "StoreItNow",
+  category: "Full-Stack / Cloud Storage",
+  desc: "MERN-based cloud storage platform for securely uploading, organizing, managing, and accessing files from anywhere.",
+  color: "from-orange-500/20",
+  live: "https://storeitnow-cloud-dqqs.onrender.com/",
+  github: "https://github.com/code-prafull/storeItNow.cloud"
+},
+{
+  title: "FaceSecure",
+  category: "Full-Stack / AI Proctoring",
+  desc: "Full-stack online examination platform with real-time browser-based AI proctoring, identity verification, and automated security monitoring.",
+  color: "from-blue-500/20",
+  live: "https://face-secure-online-examination.vercel.app/",
+  github: "https://github.com/code-prafull/Face_Secure_Online_Examination"
+},
+{
+  title: "Task Manager",
+  category: "Full-Stack / Real-time",
+  desc: "Full-stack task management system for creating, organizing, tracking, and managing tasks with secure user authentication.",
+  color: "from-sky-500/20",
+  live: "https://task-management-system-puce-zeta.vercel.app/login",
+  github: "https://github.com/code-prafull/task-management-system"
+}
   ];
 
   return (
-    <section 
-      ref={sectionRef} 
-      id="work" 
+    <section
+      ref={sectionRef}
+      id="work"
       className="relative bg-[#050505] py-32 px-4 md:px-20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
-        
+
         <div className="mb-24">
           <h4 className="text-orange-500 font-bold tracking-[0.4em] text-[10px] uppercase mb-4">/ Portfolio</h4>
           <h2 className="text-5xl md:text-9xl font-black text-white tracking-tighter leading-none uppercase">
@@ -78,13 +78,13 @@ const Project = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
           {projects.map((project, index) => (
-            <div 
+            <div
               key={index}
               className={`project-card group relative w-full aspect-[4/5] md:aspect-square bg-neutral-900/50 rounded-[2.5rem] border border-white/5 overflow-hidden flex flex-col justify-end p-8 md:p-12 transition-all duration-700 hover:border-white/10 ${index % 2 !== 0 ? 'md:mt-32' : ''}`}
               style={{ transformStyle: "preserve-3d" }}
             >
               <div className={`absolute inset-0 bg-gradient-to-t ${project.color} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700`}></div>
-              
+
               <div className="absolute inset-0 z-0 bg-white/[0.02] mix-blend-overlay group-hover:scale-110 transition-transform duration-1000 ease-out"></div>
 
               <div className="relative z-10 space-y-4">
@@ -93,13 +93,13 @@ const Project = () => {
                 <p className="text-gray-500 text-sm md:text-base leading-relaxed max-w-sm group-hover:text-gray-300 transition-colors">
                   {project.desc}
                 </p>
-                
+
                 {/* ACTION BUTTONS */}
                 <div className="pt-6 flex flex-wrap items-center gap-3">
                   {project.live && (
-                    <a 
-                      href={project.live} 
-                      target="_blank" 
+                    <a
+                      href={project.live}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="px-5 py-2 rounded-full bg-white text-black text-[9px] font-bold tracking-widest uppercase hover:bg-orange-500 hover:text-white transition-all duration-500"
                     >
@@ -107,9 +107,9 @@ const Project = () => {
                     </a>
                   )}
                   {project.github && (
-                    <a 
-                      href={project.github} 
-                      target="_blank" 
+                    <a
+                      href={project.github}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="px-5 py-2 rounded-full border border-white/10 text-white text-[9px] font-bold tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-500"
                     >

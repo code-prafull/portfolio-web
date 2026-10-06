@@ -11,8 +11,8 @@ function Navbar() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(navRef.current, 
-        { y: -50, opacity: 0 }, 
+      gsap.fromTo(navRef.current,
+        { y: -50, opacity: 0 },
         { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.5 }
       );
     }, navRef);
@@ -20,7 +20,7 @@ function Navbar() {
   }, []);
 
   const handleNavClick = (targetId) => {
-    setIsMenuOpen(false); 
+    setIsMenuOpen(false);
     gsap.to(window, {
       duration: 1.5,
       scrollTo: { y: targetId, offsetY: 70 },
@@ -41,7 +41,7 @@ function Navbar() {
         <div className="absolute inset-0 bg-[#050505]/60 backdrop-blur-md border-b border-white/[0.05]"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 md:px-12 flex justify-between items-center py-4 md:py-7">
-          
+
           {/* BRANDING */}
           <div onClick={() => handleNavClick('#home')} className="flex items-center gap-2 md:gap-3 cursor-pointer shrink-0">
             <h2 className="text-xs md:text-base font-black tracking-[0.2em] md:tracking-[0.3em] text-white uppercase">
@@ -58,7 +58,7 @@ function Navbar() {
           <div className="flex items-center gap-3 md:gap-10">
             <div className="hidden md:flex items-center gap-8">
               {navItems.map((item) => (
-                <button 
+                <button
                   key={item.name}
                   onClick={() => handleNavClick(item.id)}
                   className="relative text-[10px] font-bold tracking-[0.3em] uppercase text-gray-400 hover:text-white transition-colors group"
@@ -70,7 +70,7 @@ function Navbar() {
             </div>
 
             <div className="flex items-center gap-2 md:gap-4">
-              <button 
+              <button
                 onClick={() => handleNavClick('#contact')}
                 className="hidden sm:block text-[10px] font-bold tracking-[0.2em] uppercase px-6 py-2.5 border border-white/10 rounded-full hover:bg-white hover:text-black transition-all duration-500"
               >
@@ -78,14 +78,14 @@ function Navbar() {
               </button>
 
               {/* HAMBURGER */}
-              <div 
+              <div
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="p-1.5 md:p-2 bg-white/5 rounded-full hover:bg-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 z-[120]"
+                className="p-1.5 md:p-2 rounded-full bg-white/70 transition-all duraction-500 hover:bg-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 z-[120]"
               >
-                <img 
-                  src={Ham} 
-                  className={`h-5 w-5 md:h-6 md:w-6 invert opacity-80 transition-transform duration-500 ${isMenuOpen ? 'rotate-90' : 'rotate-0'}`} 
-                  alt="menu" 
+                <img
+                  src={Ham}
+                  className={`h-5 w-5 md:h-6 md:w-6 invert opacity-80 transition-transform duration-500 ${isMenuOpen ? 'rotate-90' : 'rotate-0'}`}
+                  alt="menu"
                 />
               </div>
             </div>
@@ -96,7 +96,7 @@ function Navbar() {
       {/* MOBILE MENU */}
       <div className={`fixed inset-0 bg-[#050505] z-[105] flex flex-col items-center justify-center gap-8 transition-all duration-700 ease-in-out ${isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}`}>
         {navItems.map((item) => (
-          <button 
+          <button
             key={item.name}
             onClick={() => handleNavClick(item.id)}
             className="text-4xl font-black text-white uppercase tracking-tighter hover:text-orange-500 transition-colors"

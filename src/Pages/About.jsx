@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 // Added your local image import here
-import IMG from '../Components/assets/dp.jpg'; 
+import IMG from '../Components/assets/pra.jpeg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,28 +15,28 @@ const About = () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top bottom", 
-          end: "top top",      
-          scrub: 2, 
+          start: "top bottom",
+          end: "top top",
+          scrub: 2,
         }
       });
 
-      tl.fromTo(pageRef.current, 
-        { 
-          rotateX: -115,       
-          y: 300,              
-          z: -1000,            
+      tl.fromTo(pageRef.current,
+        {
+          rotateX: -115,
+          y: 300,
+          z: -1000,
           opacity: 0,
-          filter: "brightness(0.2)" 
-        }, 
-        { 
-          rotateX: 0, 
-          y: 0, 
-          z: 0, 
-          opacity: 1, 
+          filter: "brightness(0.2)"
+        },
+        {
+          rotateX: 0,
+          y: 0,
+          z: 0,
+          opacity: 1,
           filter: "brightness(1)",
           ease: "none",
-          transformOrigin: "bottom center" 
+          transformOrigin: "bottom center"
         }
       );
 
@@ -55,14 +55,14 @@ const About = () => {
   }, []);
 
   return (
-    <section 
-      ref={containerRef} 
+    <section
+      ref={containerRef}
       className="relative min-h-screen w-full bg-[#050505] overflow-hidden py-12 md:py-24 px-4 md:px-20"
-      style={{ perspective: "3500px" }} 
+      style={{ perspective: "3500px" }}
     >
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[800px] h-[300px] md:h-[800px] bg-orange-600/5 blur-[120px] md:blur-[180px] pointer-events-none"></div>
 
-      <div 
+      <div
         ref={pageRef}
         className="relative mx-auto w-full max-w-7xl min-h-[70vh] md:min-h-[85vh] bg-[#0a0a0a] rounded-[2rem] md:rounded-[3.5rem] border border-white/5 overflow-hidden shadow-[0_-60px_120px_rgba(0,0,0,1)] flex items-center"
         style={{ transformStyle: "preserve-3d" }}
@@ -70,7 +70,7 @@ const About = () => {
         <div className="absolute inset-0 rounded-[2rem] md:rounded-[3.5rem] border-t border-white/10 pointer-events-none z-20"></div>
 
         <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 p-8 md:p-24 items-center">
-          
+
           <div className="space-y-6 md:space-y-10 text-left">
             <div className="reveal-item">
               <div className="inline-flex items-center gap-2 md:gap-3 px-3 md:px-4 py-1 md:py-1.5 rounded-full bg-orange-500/5 border border-orange-500/10 mb-4">
@@ -106,15 +106,15 @@ const About = () => {
           {/* RIGHT SIDE: Circular Profile Image */}
           <div className="reveal-item hidden lg:flex justify-center items-center">
              <div className="relative w-full max-w-sm aspect-[3/4] bg-gradient-to-br from-white/[0.03] to-transparent rounded-[3rem] border border-white/5 flex flex-col items-center justify-center group shadow-2xl overflow-hidden p-10 text-center">
-                
+
                 {/* Image Container with Hover Animation */}
                 <div className="w-48 h-48 rounded-full border border-white/10 flex items-center justify-center relative transition-transform duration-1000 group-hover:scale-105 mb-8 overflow-hidden">
                    <div className="absolute inset-0 bg-orange-500/10 opacity-0 group-hover:opacity-100 blur-3xl transition-opacity"></div>
-                   
+
                    {/* Using your imported IMG variable here */}
-                   <img 
-                    src={IMG} 
-                    alt="Prafull Singh" 
+                   <img
+                    src={IMG}
+                    alt="Prafull Singh"
                     className="w-full h-full object-cover rounded-full grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
                    />
                 </div>
